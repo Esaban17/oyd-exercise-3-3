@@ -1,0 +1,83 @@
+﻿=== Exercise 3.3 - EKS Endpoint Verification ===
+Date: 2026-05-08 11:23:18 UTC
+NLB: ab00a82af015c4203ab2c2d55074e887-2943e1ad5afb6503.elb.us-west-2.amazonaws.com
+
+--- GET /health ---
+URL: http://ab00a82af015c4203ab2c2d55074e887-2943e1ad5afb6503.elb.us-west-2.amazonaws.com/health
+curl.exe : * Host ab00a82af015c4203ab2c2d55074e887-2943e1ad5afb6503.elb.us-west-2.amazonaws.com:80 was resolved.
+En línea: 4 Carácter: 15
++ $healthOut  = curl.exe -s -v "http://$NLB/health" 2>&1 | Out-String
++               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (* Host ab00a82a...0 was resolved.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+* IPv6: (none)
+* IPv4: 184.33.81.231, 52.37.196.61, 54.68.73.229, 44.230.15.66
+*   Trying 184.33.81.231:80...
+*   Trying 52.37.196.61:80...
+*   Trying 54.68.73.229:80...
+* Established connection to ab00a82af015c4203ab2c2d55074e887-2943e1ad5afb6503.elb.us-west-2.amazonaws.com (52.37.196.61 port 80) from 192.168.68.50 port 64055 
+* using HTTP/1.x
+> GET /health HTTP/1.1
+
+> Host: ab00a82af015c4203ab2c2d55074e887-2943e1ad5afb6503.elb.us-west-2.amazonaws.com
+
+> User-Agent: curl/8.19.0
+
+> Accept: */*
+
+> 
+
+* Request completely sent off
+* HTTP 1.0, assume close after body
+< HTTP/1.0 200 OK
+
+< Server: BaseHTTP/0.6 Python/3.12.13
+
+< Date: Fri, 08 May 2026 17:23:17 GMT
+
+< Content-Type: application/json
+
+< 
+
+{ [34 bytes data]
+* shutting down connection #0
+{"status": "ok", "compute": "eks"}
+
+
+--- POST /echo ---
+URL: http://ab00a82af015c4203ab2c2d55074e887-2943e1ad5afb6503.elb.us-west-2.amazonaws.com/echo
+Body: {"message":"hello"}
+curl.exe : Note: Unnecessary use of -X or --request, POST is already inferred.
+En línea: 5 Carácter: 15
++ ... choOut    = curl.exe -s -v -X POST "http://$NLB/echo" -H "Content-Typ ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Note: Unnecessa...ready inferred.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+* Host ab00a82af015c4203ab2c2d55074e887-2943e1ad5afb6503.elb.us-west-2.amazonaws.com:80 was resolved.
+* IPv6: (none)
+* IPv4: 184.33.81.231, 52.37.196.61, 54.68.73.229, 44.230.15.66
+*   Trying 184.33.81.231:80...
+*   Trying 52.37.196.61:80...
+* Established connection to ab00a82af015c4203ab2c2d55074e887-2943e1ad5afb6503.elb.us-west-2.amazonaws.com (52.37.196.61 port 80) from 192.168.68.50 port 57927 
+* using HTTP/1.x
+> POST /echo HTTP/1.1
+
+> Host: ab00a82af015c4203ab2c2d55074e887-2943e1ad5afb6503.elb.us-west-2.amazonaws.com
+
+> User-Agent: curl/8.19.0
+
+> Accept: */*
+
+> Content-Type: application/json
+
+> Content-Length: 15
+
+> 
+
+} [15 bytes data]
+* upload completely sent off: 15 bytes
+* Empty reply from server
+* shutting down connection #0
+
